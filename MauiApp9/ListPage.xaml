@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp9.ListPage">
+
+    <RefreshView Command="{Binding ExecuteLoadItemsCommand}" IsRefreshing="{Binding IsBusy, Mode=TwoWay}" BackgroundColor="White" RefreshColor="Gray">
+            <CollectionView ItemsSource="{Binding Items}"
+									SelectionMode="None" 
+									>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="30,12">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="80"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="5"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Row="0" Grid.ColumnSpan="2" StrokeThickness="0" StrokeShape="RoundRectangle 5" Padding="10" BackgroundColor="#f6f8fa">
+                                <Grid>
+                                    <Label Text="{Binding .}"></Label>
+                                </Grid>
+                                    </Border>
+                        </Grid>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+</ContentPage>
