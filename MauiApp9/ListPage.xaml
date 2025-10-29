@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MauiApp9.ListPage">
 
-    <RefreshView Command="{Binding ExecuteLoadItemsCommand}" IsRefreshing="{Binding IsBusy, Mode=TwoWay}" BackgroundColor="White" RefreshColor="Gray">
+    <RefreshView x:Name="RefreshView" Command="{Binding ExecuteLoadItemsCommand}" BackgroundColor="White" RefreshColor="Gray">
             <CollectionView ItemsSource="{Binding Items}"
 									SelectionMode="None" 
 									>
